@@ -4,16 +4,18 @@
  */
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { search } from '@/api/search';
 import SearchBox from '@/components/SearchBox';
 import SongList from '@/components/SongList';
 import ArtistCard from '@/components/ArtistCard';
 import AlbumCard from '@/components/AlbumCard';
+import EmptyState from '@/components/EmptyState';
 import { useSearchStore } from '@/store/searchStore';
+import { Spin } from 'antd';
 import type { Song, Artist, Album } from '@/types';
 import styles from './index.module.less';
 
-/** 搜索类型 Tab 配置 */
 const tabs = [
   { key: 'song', label: '歌曲' },
   { key: 'artist', label: '歌手' },
@@ -21,7 +23,7 @@ const tabs = [
 ];
 
 export default function Search() {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const keyword = searchParams.get('keyword') || '';
   const [activeTab, setActiveTab] = useState('song');
   const [results, setResults] = useState<Song[] | Artist[] | Album[]>([]);
@@ -29,7 +31,6 @@ export default function Search() {
   const [loading, setLoading] = useState(false);
   const { addHistory } = useSearchStore();
 
-  /** 执行搜索 */
   useEffect(() => {
     if (!keyword) return;
     addHistory(keyword);
@@ -40,17 +41,20 @@ export default function Search() {
         setResults(data?.list || []);
         setTotal(data?.total || 0);
       })
-      .catch((err) => console.error('搜索失败:', err))
+      .catch(() => {
+        setResults([]);
+        setTotal(0);
+      })
       .finally(() => setLoading(false));
   }, [keyword, activeTab]);
 
-  /** 切换 Tab 时重新搜索 */
-  const handleTabChange = (key: string) => {
-    setActiveTab(key);
-  };
-
   return (
-    <div className={`${styles.search} page-fade-in`}>
+    <motion.div
+      className={styles.search}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.2 }}
+    >
       {/* 搜索框 */}
       <div className={styles.searchWrap}>
         <SearchBox />
@@ -64,7 +68,7 @@ export default function Search() {
               <button
                 key={tab.key}
                 className={`${styles.tab} ${activeTab === tab.key ? styles.activeTab : ''}`}
-                onClick={() => handleTabChange(tab.key)}
+                onClick={() => setActiveTab(tab.key)}
               >
                 {tab.label}
               </button>
@@ -74,28 +78,37 @@ export default function Search() {
 
           {/* 搜索结果 */}
           {loading ? (
-            <div className={styles.loading}>搜索中...</div>
+            <div className={styles.loadingWrap}>
+              <Spin size="large" />
+            </div>
           ) : (
             <div className={styles.results}>
               {activeTab === 'song' && (
-                <SongList songs={results as Song[]} />
+                results.length > 0
+                  ? <SongList songs={results as Song[]} />
+                  : <EmptyState message="未找到相关歌曲" description="试试其他关键词" />
               )}
               {activeTab === 'artist' && (
-                <div className={styles.artistGrid}>
-                  {(results as Artist[]).map((artist) => (
-                    <ArtistCard key={artist.id} artist={artist} />
-                  ))}
-                </div>
+                results.length > 0 ? (
+                  <div className={styles.artistGrid}>
+                    {(results as Artist[]).map((artist) => (
+                      <ArtistCard key={artist.id} artist={artist} />
+                    ))}
+                  </div>
+                ) : (
+                  <EmptyState message="未找到相关歌手" />
+                )
               )}
               {activeTab === 'album' && (
-                <div className={styles.albumGrid}>
-                  {(results as Album[]).map((album) => (
-                    <AlbumCard key={album.id} album={album} />
-                  ))}
-                </div>
-              )}
-              {results.length === 0 && (
-                <div className={styles.empty}>未找到相关结果</div>
+                results.length > 0 ? (
+                  <div className={styles.albumGrid}>
+                    {(results as Album[]).map((album) => (
+                      <AlbumCard key={album.id} album={album} />
+                    ))}
+                  </div>
+                ) : (
+                  <EmptyState message="未找到相关专辑" />
+                )
               )}
             </div>
           )}
@@ -103,10 +116,11 @@ export default function Search() {
       )}
 
       {!keyword && (
-        <div className={styles.placeholder}>
-          输入关键词搜索歌曲、歌手、专辑
-        </div>
+        <EmptyState
+          message="搜索音乐"
+          description="输入关键词搜索歌曲、歌手、专辑"
+        />
       )}
-    </div>
+    </motion.div>
   );
 }

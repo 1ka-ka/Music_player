@@ -3,14 +3,19 @@
  * 展示专辑封面、信息、歌曲列表
  */
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ArrowLeftOutlined } from '@ant-design/icons';
 import { getAlbumDetail } from '@/api/album';
 import SongList from '@/components/SongList';
+import EmptyState from '@/components/EmptyState';
+import { Skeleton, message } from 'antd';
 import type { Album } from '@/types';
 import styles from './index.module.less';
 
 export default function AlbumDetail() {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const [album, setAlbum] = useState<Album | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -19,15 +24,41 @@ export default function AlbumDetail() {
     setLoading(true);
     getAlbumDetail(Number(id))
       .then((res) => setAlbum(res.data?.data || null))
-      .catch((err) => console.error('加载专辑详情失败:', err))
+      .catch((err) => {
+        console.error('加载专辑详情失败:', err);
+        message.error('加载专辑详情失败');
+      })
       .finally(() => setLoading(false));
   }, [id]);
 
-  if (loading) return <div className={styles.loading}>加载中...</div>;
-  if (!album) return <div className={styles.empty}>专辑不存在</div>;
+  if (loading) {
+    return (
+      <div className={styles.detail}>
+        <div className={styles.header}>
+          <Skeleton.Image active style={{ width: 200, height: 200, borderRadius: 12 }} />
+          <div style={{ flex: 1, marginLeft: 24 }}>
+            <Skeleton active paragraph={{ rows: 3 }} />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!album) {
+    return <EmptyState message="专辑不存在" />;
+  }
 
   return (
-    <div className={`${styles.detail} page-fade-in`}>
+    <motion.div
+      className={styles.detail}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+    >
+      <button className={styles.backBtn} onClick={() => navigate(-1)}>
+        <ArrowLeftOutlined /> 返回
+      </button>
+
       <div className={styles.header}>
         <div className={styles.cover}>
           <img
@@ -49,10 +80,14 @@ export default function AlbumDetail() {
         </div>
       </div>
 
-      <SongList
-        songs={album.songs || []}
-        title={`歌曲列表 (${album.songs?.length || 0}首)`}
-      />
-    </div>
+      {(album.songs?.length || 0) > 0 ? (
+        <SongList
+          songs={album.songs || []}
+          title={`歌曲列表 (${album.songs?.length || 0}首)`}
+        />
+      ) : (
+        <EmptyState message="专辑暂无歌曲" />
+      )}
+    </motion.div>
   );
 }

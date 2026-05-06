@@ -1,0 +1,22 @@
+@import '@/styles/variables.less';
+
+.pageLoading {
+  padding: @spacing-lg 0;
+  animation: fadeIn @animation-normal ease;
+
+  :global(.ant-skeleton-content) {
+    .ant-skeleton-title {
+      background: linear-gradient(90deg, @bg-card 25%, @bg-hover 50%, @bg-card 75%);
+      background-size: 200% 100%;
+    }
+    .ant-skeleton-paragraph > li {
+      background: linear-gradient(90deg, @bg-card 25%, @bg-hover 50%, @bg-card 75%);
+      background-size: 200% 100%;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

@@ -38,3 +38,10 @@ logs/
 
 # Build output
 backend/build/
+
+# Audio files (too large for git, generate locally)
+assets/music/*.wav
+assets/music/*.mp3
+
+# Temp
+temp_wav/
