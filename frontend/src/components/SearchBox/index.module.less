@@ -1,0 +1,124 @@
+@import '@/styles/variables.less';
+
+.searchBox {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+}
+
+.inputWrap {
+  display: flex;
+  align-items: center;
+  background: @bg-card;
+  border: 1px solid @border-color;
+  border-radius: 20px;
+  padding: 0 16px;
+  height: 40px;
+  transition: border-color @animation-fast ease;
+
+  &:focus-within {
+    border-color: @primary-color;
+  }
+}
+
+.searchIcon {
+  font-size: 16px;
+  color: @text-muted;
+  margin-right: 8px;
+}
+
+.input {
+  flex: 1;
+  height: 100%;
+  font-size: 14px;
+  color: @text-primary;
+
+  &::placeholder {
+    color: @text-muted;
+  }
+}
+
+.clearBtn {
+  font-size: 14px;
+  color: @text-muted;
+  transition: color @animation-fast ease;
+
+  &:hover {
+    color: @text-primary;
+  }
+}
+
+.history {
+  position: absolute;
+  top: 48px;
+  left: 0;
+  right: 0;
+  background: @bg-card;
+  border: 1px solid @border-color;
+  border-radius: @border-radius-md;
+  box-shadow: @shadow-card;
+  z-index: 50;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.historyHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: @text-secondary;
+  border-bottom: 1px solid @border-color;
+}
+
+.clearHistory {
+  font-size: 12px;
+  color: @text-muted;
+  transition: color @animation-fast ease;
+
+  &:hover {
+    color: @primary-color;
+  }
+}
+
+.historyList {
+  padding: 4px 0;
+}
+
+.historyItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background-color @animation-fast ease;
+
+  &:hover {
+    background-color: @bg-hover;
+
+    .removeBtn {
+      opacity: 1;
+    }
+  }
+}
+
+.historyText {
+  font-size: 14px;
+  color: @text-primary;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.removeBtn {
+  font-size: 12px;
+  color: @text-muted;
+  opacity: 0;
+  transition: all @animation-fast ease;
+  flex-shrink: 0;
+
+  &:hover {
+    color: @primary-color;
+  }
+}

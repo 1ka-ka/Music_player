@@ -1,0 +1,80 @@
+/**
+ * 全局样式
+ * 引入变量和重置样式，定义全局通用样式
+ */
+@import './variables.less';
+@import './reset.less';
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ant Design 深色主题覆盖 */
+.ant-input {
+  background-color: @bg-card !important;
+  border-color: @border-color !important;
+  color: @text-primary !important;
+
+  &::placeholder {
+    color: @text-muted !important;
+  }
+}
+
+.ant-btn-primary {
+  background-color: @primary-color !important;
+  border-color: @primary-color !important;
+
+  &:hover {
+    background-color: @primary-hover !important;
+    border-color: @primary-hover !important;
+  }
+}
+
+.ant-tabs-tab {
+  color: @text-secondary !important;
+
+  &:hover {
+    color: @text-primary !important;
+  }
+}
+
+.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: @primary-color !important;
+}
+
+.ant-tabs-ink-bar {
+  background: @primary-color !important;
+}
+
+/* 通用工具类 */
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-ellipsis-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 页面切换淡入动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-fade-in {
+  animation: fadeIn @animation-normal ease-out;
+}

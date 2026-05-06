@@ -1,0 +1,121 @@
+/**
+ * 主布局样式
+ * 实现左侧导航 + 右侧内容 + 底部播放栏的经典布局
+ */
+@import '@/styles/variables.less';
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: @bg-dark;
+}
+
+/* 左侧导航栏 */
+.sidebar {
+  width: @sidebar-width;
+  background-color: @bg-darker;
+  border-right: 1px solid @border-color;
+  display: flex;
+  flex-direction: column;
+  transition: width @animation-normal ease;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: @player-height;
+  z-index: 100;
+
+  &.collapsed {
+    width: 64px;
+  }
+}
+
+.logo {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-bottom: 1px solid @border-color;
+  padding: 0 16px;
+}
+
+.logoIcon {
+  font-size: 24px;
+}
+
+.logoText {
+  font-size: 18px;
+  font-weight: 700;
+  color: @primary-color;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.nav {
+  flex: 1;
+  padding: 12px 0;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  cursor: pointer;
+  color: @text-secondary;
+  transition: all @animation-fast ease;
+  white-space: nowrap;
+  overflow: hidden;
+
+  &:hover {
+    color: @text-primary;
+    background-color: @bg-hover;
+  }
+
+  &.active {
+    color: @primary-color;
+    background-color: rgba(236, 65, 65, 0.1);
+    border-right: 3px solid @primary-color;
+  }
+}
+
+.navIcon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.navLabel {
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.collapseBtn {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: @text-muted;
+  border-top: 1px solid @border-color;
+  transition: color @animation-fast ease;
+
+  &:hover {
+    color: @text-primary;
+  }
+}
+
+/* 右侧内容区 */
+.content {
+  flex: 1;
+  margin-left: @sidebar-width;
+  margin-bottom: @player-height;
+  min-height: calc(100vh - @player-height);
+  transition: margin-left @animation-normal ease;
+}
+
+.pageContainer {
+  max-width: @content-max-width;
+  margin: 0 auto;
+  padding: @spacing-lg;
+}

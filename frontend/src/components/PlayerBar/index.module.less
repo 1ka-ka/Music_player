@@ -1,0 +1,228 @@
+/**
+ * 底部播放栏样式
+ * 固定在页面底部，毛玻璃背景效果
+ */
+@import '@/styles/variables.less';
+
+.playerBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: @player-height;
+  background: @glass-bg;
+  backdrop-filter: blur(@glass-blur);
+  -webkit-backdrop-filter: blur(@glass-blur);
+  border-top: 1px solid @border-color;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  z-index: 1000;
+  box-shadow: @shadow-player;
+}
+
+/* 左侧歌曲信息 */
+.songInfo {
+  width: 240px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.cover {
+  width: 48px;
+  height: 48px;
+  border-radius: @border-radius-sm;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.info {
+  overflow: hidden;
+}
+
+.title {
+  font-size: 14px;
+  color: @text-primary;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 160px;
+}
+
+.artist {
+  font-size: 12px;
+  color: @text-secondary;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 160px;
+}
+
+.noSong {
+  color: @text-muted;
+  font-size: 14px;
+}
+
+/* 中间播放控制 */
+.controls {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn {
+  font-size: 18px;
+  color: @text-secondary;
+  transition: all @animation-fast ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+
+  &:hover {
+    color: @text-primary;
+    transform: scale(1.1);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.playBtn {
+  font-size: 32px;
+  color: @text-primary;
+}
+
+/* 进度条 */
+.progressWrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.time {
+  font-size: 12px;
+  color: @text-muted;
+  width: 40px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.progressBar {
+  flex: 1;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.progressTrack {
+  width: 100%;
+  height: 3px;
+  background: @border-color;
+  border-radius: 2px;
+  position: relative;
+  transition: height @animation-fast ease;
+
+  .progressBar:hover & {
+    height: 5px;
+  }
+}
+
+.progressFill {
+  height: 100%;
+  background: @primary-color;
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+
+.progressThumb {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  background: @primary-color;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity @animation-fast ease;
+
+  .progressBar:hover & {
+    opacity: 1;
+  }
+}
+
+/* 右侧额外控制 */
+.extra {
+  width: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.volumeWrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: @text-secondary;
+  font-size: 16px;
+}
+
+.volumeBar {
+  width: 80px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.volumeTrack {
+  width: 100%;
+  height: 3px;
+  background: @border-color;
+  border-radius: 2px;
+  position: relative;
+}
+
+.volumeFill {
+  height: 100%;
+  background: @primary-color;
+  border-radius: 2px;
+}
+
+.queueCount {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  font-size: 10px;
+  background: @primary-color;
+  color: white;
+  border-radius: 8px;
+  padding: 0 4px;
+  min-width: 16px;
+  text-align: center;
+  line-height: 16px;
+}

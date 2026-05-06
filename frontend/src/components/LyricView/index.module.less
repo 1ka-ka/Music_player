@@ -1,0 +1,45 @@
+@import '@/styles/variables.less';
+
+.lyricView {
+  height: 400px;
+  overflow-y: auto;
+  padding: 20px 0;
+  scroll-behavior: smooth;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 15%,
+    black 85%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 15%,
+    black 85%,
+    transparent 100%
+  );
+}
+
+.line {
+  padding: 8px 16px;
+  font-size: 14px;
+  color: @text-muted;
+  text-align: center;
+  line-height: 1.8;
+  transition: all @animation-slow ease;
+  cursor: default;
+}
+
+.active {
+  color: @text-primary;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.empty {
+  text-align: center;
+  color: @text-muted;
+  padding: 60px 0;
+  font-size: 14px;
+}

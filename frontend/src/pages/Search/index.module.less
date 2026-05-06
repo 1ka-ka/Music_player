@@ -1,0 +1,68 @@
+@import '@/styles/variables.less';
+
+.search {
+  padding-bottom: @spacing-xl;
+}
+
+.searchWrap {
+  margin-bottom: @spacing-lg;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: @spacing-sm;
+  margin-bottom: @spacing-lg;
+  border-bottom: 1px solid @border-color;
+  padding-bottom: @spacing-sm;
+}
+
+.tab {
+  padding: 8px 20px;
+  font-size: 14px;
+  color: @text-secondary;
+  border-radius: @border-radius-sm;
+  transition: all @animation-fast ease;
+
+  &:hover {
+    color: @text-primary;
+  }
+}
+
+.activeTab {
+  color: @primary-color;
+  background: rgba(236, 65, 65, 0.1);
+  font-weight: 600;
+}
+
+.total {
+  margin-left: auto;
+  font-size: 13px;
+  color: @text-muted;
+}
+
+.results {
+  min-height: 200px;
+}
+
+.artistGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: @spacing-lg;
+  justify-items: center;
+}
+
+.albumGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: @spacing-lg;
+}
+
+.loading,
+.empty,
+.placeholder {
+  text-align: center;
+  padding: 60px 0;
+  color: @text-muted;
+  font-size: 16px;
+}

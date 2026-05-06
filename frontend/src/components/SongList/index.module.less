@@ -1,0 +1,44 @@
+@import '@/styles/variables.less';
+
+.songList {
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: @spacing-md;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  color: @text-primary;
+  margin: 0;
+}
+
+.playAllBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: @border-radius-round;
+  background-color: @primary-color;
+  color: white;
+  font-size: 13px;
+  transition: all @animation-fast ease;
+
+  &:hover {
+    background-color: @primary-hover;
+    transform: scale(1.05);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.list {
+  width: 100%;
+}
