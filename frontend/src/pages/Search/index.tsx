@@ -1,8 +1,4 @@
-/**
- * 搜索页
- * 支持关键词搜索歌曲/歌手/专辑，Tab 切换搜索类型
- */
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { search } from '@/api/search';
@@ -29,23 +25,42 @@ export default function Search() {
   const [results, setResults] = useState<Song[] | Artist[] | Album[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
-  const { addHistory } = useSearchStore();
+  const addHistory = useSearchStore((s) => s.addHistory);
+  const versionRef = useRef(0);
 
   useEffect(() => {
     if (!keyword) return;
     addHistory(keyword);
-    setLoading(true);
-    search(keyword, activeTab)
+  }, [keyword, addHistory]);
+
+  useEffect(() => {
+    if (!keyword) return;
+
+    const version = ++versionRef.current;
+    const controller = new AbortController();
+
+    search(keyword, activeTab, undefined, undefined, controller.signal)
       .then((res) => {
+        if (versionRef.current !== version) return;
         const data = res.data?.data;
         setResults(data?.list || []);
         setTotal(data?.total || 0);
+        setLoading(false);
       })
-      .catch(() => {
+      .catch((err) => {
+        if (err.name === 'AbortError') return;
+        if (versionRef.current !== version) return;
         setResults([]);
         setTotal(0);
-      })
-      .finally(() => setLoading(false));
+        setLoading(false);
+      });
+
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setLoading(true);
+
+    return () => {
+      controller.abort();
+    };
   }, [keyword, activeTab]);
 
   return (
@@ -55,14 +70,12 @@ export default function Search() {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.2 }}
     >
-      {/* 搜索框 */}
       <div className={styles.searchWrap}>
         <SearchBox />
       </div>
 
       {keyword && (
         <>
-          {/* 搜索类型 Tab */}
           <div className={styles.tabs}>
             {tabs.map((tab) => (
               <button
@@ -76,7 +89,6 @@ export default function Search() {
             <span className={styles.total}>共找到 {total} 个结果</span>
           </div>
 
-          {/* 搜索结果 */}
           {loading ? (
             <div className={styles.loadingWrap}>
               <Spin size="large" />

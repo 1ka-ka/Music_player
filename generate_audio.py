@@ -1,8 +1,3 @@
-"""
-生成示例音频文件（精简版）
-生成短时长、低采样率的 WAV 文件作为示例音频
-每首歌曲约 10-20 秒，采样率 22050Hz，确保快速生成
-"""
 import os
 import struct
 import wave
@@ -15,7 +10,6 @@ SAMPLE_RATE = 22050
 CHANNELS = 1
 SAMPLE_WIDTH = 2
 
-# 55首歌曲的配置：基础频率、时长（秒）
 song_configs = [
     (261.63, 15), (293.66, 16), (329.63, 14), (349.23, 17), (392.00, 18),
     (440.00, 18), (493.88, 19), (523.25, 17), (587.33, 17), (659.25, 16),
@@ -32,8 +26,6 @@ song_configs = [
 
 
 def generate_melody(base_freq, duration):
-    """生成一段简单旋律的音频样本"""
-    # 音阶模式
     scales = [
         [0, 2, 4, 5, 7, 9, 11, 12],
         [0, 2, 3, 5, 7, 8, 10, 12],
@@ -54,7 +46,6 @@ def generate_melody(base_freq, duration):
 
         for i in range(num):
             t = i / SAMPLE_RATE
-            # ADSR 包络
             env = 1.0
             if t < 0.02:
                 env = t / 0.02
@@ -69,7 +60,6 @@ def generate_melody(base_freq, duration):
             samples.append(max(-1.0, min(1.0, val)))
         remaining -= dur
 
-    # 循环填充剩余时间
     while remaining > 0 and len(samples) > 0:
         fill = min(int(remaining * SAMPLE_RATE), len(samples))
         samples.extend(samples[:fill])
@@ -82,7 +72,6 @@ def main():
     os.makedirs(MUSIC_DIR, exist_ok=True)
     print(f"开始生成 {len(song_configs)} 个音频文件...")
 
-    # 更新数据库中的时长和文件大小
     import pymysql
     conn = pymysql.connect(
         host='127.0.0.1', port=3306, user='root',
@@ -94,7 +83,7 @@ def main():
         song_name = f"song_{i:03d}"
         wav_path = os.path.join(MUSIC_DIR, f"{song_name}.wav")
 
-        print(f"  [{i:02d}/{len(song_configs)}] {song_name}.wav ({duration}s)...", end=" ")
+        print(f"  [{i:02d}/{len(song_configs)}] {song_name}.wav ({duration}s)...", end=" ", flush=True)
 
         samples = generate_melody(freq, duration)
 
@@ -108,7 +97,6 @@ def main():
         file_size = os.path.getsize(wav_path)
         print(f"({file_size / 1024:.0f}KB)")
 
-        # 更新数据库：file_url 改为 .wav，更新 file_size 和 duration
         cursor.execute(
             "UPDATE songs SET file_url = %s, file_size = %s, duration = %s WHERE id = %s",
             (f"/music/{song_name}.wav", file_size, duration, i),
@@ -119,7 +107,6 @@ def main():
     conn.close()
 
     print(f"\n完成！生成了 {len(song_configs)} 个 WAV 文件到 {MUSIC_DIR}")
-    print("数据库已更新：file_url、file_size、duration")
 
 
 if __name__ == '__main__':

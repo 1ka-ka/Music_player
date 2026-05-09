@@ -1,17 +1,8 @@
-"""
-统一 API 响应封装
-所有接口返回统一的 JSON 格式，便于前端统一处理
-"""
-from typing import Any, Optional
+from typing import Any
+from fastapi.responses import JSONResponse
 
 
 def success(data: Any = None, message: str = "success") -> dict:
-    """
-    成功响应封装
-    :param data: 响应数据
-    :param message: 提示消息
-    :return: 统一格式字典
-    """
     return {
         "code": 200,
         "message": message,
@@ -19,19 +10,26 @@ def success(data: Any = None, message: str = "success") -> dict:
     }
 
 
-def error(code: int = 40001, message: str = "请求失败", data: Any = None) -> dict:
-    """
-    错误响应封装
-    :param code: 错误码
-    :param message: 错误消息
-    :param data: 附加数据
-    :return: 统一格式字典
-    """
-    return {
-        "code": code,
-        "message": message,
-        "data": data,
-    }
+def error(code: int = 40001, message: str = "请求失败", data: Any = None, status_code: int = 200) -> JSONResponse:
+    http_status = status_code if status_code != 200 else _code_to_http(code)
+    return JSONResponse(
+        status_code=http_status,
+        content={
+            "code": code,
+            "message": message,
+            "data": data,
+        },
+    )
+
+
+def _code_to_http(code: int) -> int:
+    if 40000 <= code < 40100:
+        return 404
+    if 40100 <= code < 40200:
+        return 400
+    if 40300 <= code < 40400:
+        return 403
+    return 400
 
 
 def paginated(
@@ -40,14 +38,6 @@ def paginated(
     page: int = 1,
     page_size: int = 20,
 ) -> dict:
-    """
-    分页响应封装
-    :param items: 当前页数据列表
-    :param total: 总记录数
-    :param page: 当前页码
-    :param page_size: 每页条数
-    :return: 统一格式字典，data 中包含分页信息
-    """
     return {
         "code": 200,
         "message": "success",

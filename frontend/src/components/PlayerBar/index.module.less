@@ -135,6 +135,7 @@
   display: flex;
   align-items: center;
   cursor: pointer;
+  user-select: none;
 }
 
 .progressTrack {
@@ -191,12 +192,27 @@
   font-size: 16px;
 }
 
+.muteBtn {
+  font-size: 16px;
+  color: @text-secondary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  transition: color @animation-fast ease;
+
+  &:hover {
+    color: @text-primary;
+  }
+}
+
 .volumeBar {
   width: 80px;
   height: 12px;
   display: flex;
   align-items: center;
   cursor: pointer;
+  user-select: none;
 }
 
 .volumeTrack {

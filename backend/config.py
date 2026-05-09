@@ -25,6 +25,8 @@ DB_NAME = os.getenv("DB_NAME", "cloud_music")
 # SQLAlchemy 数据库连接 URL
 DATABASE_URL = f"mysql+pymysql://{DB_USER}:{DB_PASS}@{DB_HOST}:{DB_PORT}/{DB_NAME}?charset=utf8mb4"
 
+DB_CONNECT_ARGS = {"auth_plugin_map": {"caching_sha2_password": "mysql_native_password"}}
+
 # 服务器配置
 SERVER_HOST = os.getenv("SERVER_HOST", "0.0.0.0")
 SERVER_PORT = int(os.getenv("SERVER_PORT", 8080))

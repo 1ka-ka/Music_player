@@ -1,15 +1,9 @@
-"""
-占位图片资源生成脚本
-使用纯 Python 生成 SVG 格式的占位封面、头像图片
-无需额外依赖，直接运行即可
-"""
 import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
 def generate_svg(width, height, color1, color2, text, output_path):
-    """生成渐变色 SVG 图片"""
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}">
   <defs>
     <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -25,7 +19,6 @@ def generate_svg(width, height, color1, color2, text, output_path):
         f.write(svg)
 
 
-# 渐变色配置
 album_colors = [
     ('#667eea', '#764ba2'), ('#f093fb', '#f5576c'), ('#4facfe', '#00f2fe'),
     ('#43e97b', '#38f9d7'), ('#fa709a', '#fee140'), ('#a18cd1', '#fbc2eb'),
@@ -49,26 +42,22 @@ artist_colors = [
 
 
 def main():
-    # 生成专辑封面
     covers_dir = os.path.join(BASE_DIR, 'assets', 'covers')
     os.makedirs(covers_dir, exist_ok=True)
     for i in range(1, 19):
         c1, c2 = album_colors[(i - 1) % len(album_colors)]
         generate_svg(300, 300, c1, c2, f'Album {i:02d}',
-                     os.path.join(covers_dir, f'album_{i:02d}.jpg'))
-    # 默认封面
+                     os.path.join(covers_dir, f'album_{i:02d}.svg'))
     generate_svg(300, 300, '#636e72', '#2d3436', 'Music',
-                 os.path.join(covers_dir, 'default.jpg'))
-    print(f'Generated 19 cover images in {covers_dir}')
+                 os.path.join(covers_dir, 'default.svg'))
+    print(f'Generated 19 cover SVGs in {covers_dir}')
 
-    # 生成歌单封面
     for i in range(1, 7):
         c1, c2 = playlist_colors[(i - 1) % len(playlist_colors)]
         generate_svg(300, 300, c1, c2, f'Playlist {i:02d}',
-                     os.path.join(covers_dir, f'pl_{i:02d}.jpg'))
-    print(f'Generated 6 playlist cover images in {covers_dir}')
+                     os.path.join(covers_dir, f'pl_{i:02d}.svg'))
+    print(f'Generated 6 playlist cover SVGs in {covers_dir}')
 
-    # 生成歌手头像
     avatars_dir = os.path.join(BASE_DIR, 'assets', 'avatars')
     os.makedirs(avatars_dir, exist_ok=True)
     artist_names = [
@@ -78,11 +67,10 @@ def main():
     for i, name in enumerate(artist_names, 1):
         c1, c2 = artist_colors[(i - 1) % len(artist_colors)]
         generate_svg(200, 200, c1, c2, name,
-                     os.path.join(avatars_dir, f'artist_{i:02d}.jpg'))
-    # 默认头像
+                     os.path.join(avatars_dir, f'artist_{i:02d}.svg'))
     generate_svg(200, 200, '#636e72', '#2d3436', 'Artist',
-                 os.path.join(avatars_dir, 'default.jpg'))
-    print(f'Generated 13 avatar images in {avatars_dir}')
+                 os.path.join(avatars_dir, 'default.svg'))
+    print(f'Generated 13 avatar SVGs in {avatars_dir}')
 
     print('All placeholder images generated!')
 
